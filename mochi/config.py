@@ -3,15 +3,18 @@ Mochi config - all settings in one place
 """
 import os
 os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
-
 from pathlib import Path
 from dotenv import load_dotenv
-
 load_dotenv(dotenv_path="C:/dev/photosense/.env")
 
 # === LLM Settings ===
 LLM_MODEL = "qwen-turbo"
-DASHSCOPE_API_KEY = os.getenv("DASHSCOPE_API_KEY")
+DASHSCOPE_API_KEY = "sk-5dbc5d259a604e79a40c6f2c8502857e"
+
+# === Local LLM (Ollama) Settings ===
+USE_LOCAL_LLM = False
+OLLAMA_BASE_URL = "http://localhost:11434"
+OLLAMA_MODEL = "qwen2.5:3b"
 
 # === Memory Settings ===
 PROJECT_ROOT = Path(__file__).parent.parent

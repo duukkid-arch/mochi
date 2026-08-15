@@ -45,6 +45,9 @@ def add_reminder(text: str, time: str) -> str:
         time: 提醒时间
     """
     print(f"  [系统记录提醒 -> {time}: {text}]")
+    memory = _memory_ref["memory"]
+    if memory is not None:
+        memory.add_memory(f"{time}: {text}")
     return f"OK, {time} 提醒 {text}"
 
 
